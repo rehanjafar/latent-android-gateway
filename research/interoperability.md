@@ -35,3 +35,10 @@ Reviewed December 7, 2026 (Toronto). Scope: official public sources. No requests
 Request written authorization and documentation from Weaive for a test client. Start with read-only test accounts: sign in through the approved flow, read self profile, then retrieve one mutually authorized friend's actual activity. Verify that authorization filters hide a non-shared session. Capture only redacted test logs. Defer remote writes and media until separate scoped contracts exist.
 
 No backend emulation, app impersonation, private endpoint guessing, or synthetic friend data in the application. A gateway server cannot manufacture authorization.
+
+## Vendor capabilities are not service authorization
+
+- [Supabase Auth](https://supabase.com/docs/guides/auth) supports multiple sign-in methods; even if used by the product, it does not authorize a third-party application against an existing project.
+- [Firebase Android phone auth](https://firebase.google.com/docs/auth/android/phone-auth) documents Android-specific setup and app verification. This does not establish how Latent handles account sign-in or prove it uses any particular integrity check.
+- [Cloudflare R2 presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/) are a potential partner-issued media design, not evidence that Latent uses R2 or permits third-party access.
+- [Android Credential Manager](https://developer.android.com/identity/sign-in/credential-manager) illustrates Android sign-in support. A provider-supported client and callback are still needed; do not reuse another application's credentials or identifiers.
